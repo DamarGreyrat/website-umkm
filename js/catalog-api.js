@@ -35,10 +35,15 @@ function formatPrice(price) {
  * Creates a full-width grid message element for loading, empty, or error states.
  */
 function createStateMessage(className, message) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "col-12";
+
   const box = document.createElement("p");
-  box.className = className;
+  box.className = `${className} mb-0`;
   box.textContent = message;
-  return box;
+
+  wrapper.append(box);
+  return wrapper;
 }
 
 function createEmptyState(category) {
@@ -50,36 +55,48 @@ function createEmptyState(category) {
 }
 
 /**
- * Builds a single commission product card DOM element.
+ * Builds a single commission product card DOM element using Bootstrap grid and card classes.
  */
 function createProductCard(product) {
-  const card = document.createElement("article");
-  card.classList.add("js-product-card");
+  const column = document.createElement("article");
+  column.className = "col-md-6 col-lg-4";
+
+  const card = document.createElement("div");
+  card.className = "card product-card js-product-card h-100 shadow-sm";
+
+  const body = document.createElement("div");
+  body.className = "card-body d-flex flex-column gap-2";
 
   if (product.featured) {
     const featuredBadge = document.createElement("span");
-    featuredBadge.classList.add("badge-unggulan");
-    featuredBadge.textContent = "Featured";
-    card.append(featuredBadge);
+    featuredBadge.className = "badge text-bg-warning align-self-start";
+
+    const starIcon = document.createElement("i");
+    starIcon.className = "bi bi-star-fill me-1";
+    starIcon.setAttribute("aria-hidden", "true");
+
+    featuredBadge.append(starIcon, document.createTextNode("Featured"));
+    body.append(featuredBadge);
   }
 
   const category = document.createElement("p");
-  category.classList.add("category-note");
+  category.className = "category-note mb-0";
   category.textContent = product.category;
 
   const title = document.createElement("h3");
+  title.className = "h5 card-title mb-0";
   title.textContent = product.name;
 
   const description = document.createElement("p");
-  description.classList.add("product-desc");
+  description.className = "card-text product-desc mb-0";
   description.textContent = product.description;
 
   const price = document.createElement("p");
-  price.classList.add("price");
+  price.className = "price mb-1";
   price.textContent = formatPrice(product.price);
 
   const stock = document.createElement("span");
-  stock.classList.add("stock-badge");
+  stock.className = "stock-badge align-self-start";
   if (product.stock <= 0) {
     stock.classList.add("empty");
     stock.textContent = "Slots full";
@@ -91,17 +108,23 @@ function createProductCard(product) {
   }
 
   const actions = document.createElement("div");
-  actions.classList.add("card-actions");
+  actions.className = "card-actions mt-auto pt-2";
 
   const orderLink = document.createElement("a");
-  orderLink.classList.add("button");
+  orderLink.className = "btn btn-primary btn-sm";
   orderLink.href = "kontak.html";
-  orderLink.textContent = "Order";
+
+  const orderIcon = document.createElement("i");
+  orderIcon.className = "bi bi-send me-1";
+  orderIcon.setAttribute("aria-hidden", "true");
+  orderLink.append(orderIcon, document.createTextNode("Order"));
 
   actions.append(orderLink);
-  card.append(category, title, description, price, stock, actions);
+  body.append(category, title, description, price, stock, actions);
+  card.append(body);
+  column.append(card);
 
-  return card;
+  return column;
 }
 
 /**

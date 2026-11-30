@@ -39,6 +39,7 @@
   /* Skala Shadow */
   --shadow-sm: 0 1px 3px rgb(38 19 11 / 0.08);
   --shadow-card: 0 0.5rem 1.5rem rgb(38 19 11 / 0.12);
+  --shadow-floating: 0 0.75rem 1.75rem rgb(16 100 76 / 0.16);
 }
 
 /* ==========================================================================
@@ -63,7 +64,7 @@ body {
   line-height: 1.6;
 }
 
-.page {
+.page:not(.container) {
   width: min(100% - 2rem, 60rem);
   margin-inline: auto;
   padding-block: var(--space-5);
@@ -76,6 +77,7 @@ h1,
 h2,
 h3 {
   color: var(--color-text);
+  font-weight: 700;
   line-height: 1.25;
   text-wrap: balance;
   margin-top: 0;
@@ -83,6 +85,7 @@ h3 {
 
 h1 {
   font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 800;
   margin-bottom: var(--space-2);
 }
 
@@ -311,10 +314,25 @@ nav a[aria-current="page"],
   background: var(--color-brand-glow);
 }
 
+.hero-callout {
+  background: var(--color-surface-soft);
+  color: var(--color-text);
+  border-color: var(--color-border) !important;
+}
+
+.hero .hero-callout strong {
+  color: var(--color-primary-strong);
+}
+
+.hero .hero-callout p {
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
 /* ==========================================================================
    6. KOMPONEN: TOMBOL
    ========================================================================== */
-button,
+button:not(.btn):not(.accordion-button):not(.filter-button):not(.nav-toggle):not(.btn-secondary),
 .button,
 .btn-submit {
   display: inline-block;
@@ -334,14 +352,14 @@ button,
   transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
-button:hover,
+button:not(.btn):not(.accordion-button):not(.filter-button):not(.nav-toggle):not(.btn-secondary):hover,
 .button:hover,
 .btn-submit:hover {
   background: var(--color-accent-strong);
   color: var(--color-surface);
 }
 
-button:active,
+button:not(.btn):not(.accordion-button):not(.filter-button):not(.nav-toggle):not(.btn-secondary):active,
 .button:active,
 .btn-submit:active {
   transform: translateY(1px);
@@ -396,14 +414,14 @@ button:active,
   margin-top: auto;
 }
 
-.card-actions a:not(.button) {
+.card-actions a:not(.button):not(.btn) {
   color: var(--color-primary-strong);
   font-size: 0.95rem;
   font-weight: 700;
   text-decoration: underline;
 }
 
-.card-actions a:not(.button):hover {
+.card-actions a:not(.button):not(.btn):hover {
   color: var(--color-accent);
 }
 
@@ -484,7 +502,7 @@ button:active,
   margin-bottom: var(--space-4);
 }
 
-.js-product-grid {
+.js-product-grid:not(.row) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: var(--space-4);
@@ -499,6 +517,15 @@ button:active,
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card.product-card,
+.card.js-product-card {
+  padding: 0;
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .js-product-card:hover {
@@ -731,7 +758,7 @@ button:active,
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-3);
-  
+  align-items: start;
 }
 
 .gallery-grid .media-card {
@@ -796,6 +823,7 @@ table {
 }
 
 caption {
+  caption-side: top;
   margin-bottom: var(--space-2);
   color: var(--color-primary);
   font-size: 1.05rem;
@@ -1153,6 +1181,67 @@ input[type="checkbox"] {
   outline: 3px solid var(--color-focus);
   outline-offset: 1px;
   border-color: var(--color-focus);
+}
+
+/* ==========================================================================
+   12a. INTEGRASI BOOTSTRAP 5 & BRAND ALIGNMENT (P14)
+   ========================================================================== */
+.btn-primary {
+  --bs-btn-color: var(--color-surface);
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-surface);
+  --bs-btn-hover-bg: var(--color-primary-strong);
+  --bs-btn-hover-border-color: var(--color-primary-strong);
+  --bs-btn-active-color: var(--color-surface);
+  --bs-btn-active-bg: var(--color-primary-strong);
+  --bs-btn-active-border-color: var(--color-primary-strong);
+  font-weight: 700;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--color-primary-strong);
+  --bs-btn-border-color: var(--color-border);
+  --bs-btn-hover-color: var(--color-primary-strong);
+  --bs-btn-hover-bg: var(--color-primary-soft);
+  --bs-btn-hover-border-color: var(--color-primary);
+  --bs-btn-active-color: var(--color-primary-strong);
+  --bs-btn-active-bg: var(--color-primary-soft);
+  --bs-btn-active-border-color: var(--color-primary);
+  font-weight: 700;
+}
+
+.accordion {
+  --bs-accordion-bg: var(--color-surface);
+  --bs-accordion-border-color: var(--color-border);
+  --bs-accordion-border-radius: var(--radius-md);
+  --bs-accordion-inner-border-radius: calc(var(--radius-md) - 1px);
+  --bs-accordion-btn-color: var(--color-text);
+  --bs-accordion-btn-bg: var(--color-surface);
+  --bs-accordion-active-color: var(--color-primary-strong);
+  --bs-accordion-active-bg: var(--color-primary-soft);
+  --bs-accordion-btn-focus-box-shadow: none;
+}
+
+.accordion-button {
+  font-weight: 700;
+}
+
+.accordion-body a {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.accordion-body a:hover {
+  color: var(--color-accent-strong);
+}
+
+.btn:focus-visible,
+.accordion-button:focus-visible,
+.filter-button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  box-shadow: none;
 }
 
 /* ==========================================================================
