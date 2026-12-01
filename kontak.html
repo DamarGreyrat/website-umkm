@@ -3,23 +3,34 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Request a custom digital art commission from nesztyopage, preview validated order details, manage saved contact preferences, or subscribe for slot updates."
+    />
     <title>Contact - nesztyopage</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/script.js" defer></script>
     <script src="js/form.js" defer></script>
     <script src="js/newsletter.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#konten">Skip to main content</a>
     <header class="site-header">
       <a class="brand" href="index.html">nesztyopage</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation menu"
+      >
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
       </button>
       <nav id="primary-nav" class="nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
-        <a href="tentang.html">Terms of Service</a>
         <a href="produk.html">Pricelist</a>
         <a href="galeri.html">Gallery</a>
         <a aria-current="page" href="kontak.html">Contact</a>
@@ -30,7 +41,7 @@
         <div class="hero-content">
           <p class="eyebrow">Commission Order</p>
           <h1 id="hero-title">Contact Form nesztyopage</h1>
-          <p>Fill out the form below to request a commission or ask for more details.</p>
+          <p>Fill out the form below to request a commission or ask for more details. Please read our <a class="hero-inline-link" href="index.html#tos">Terms of Service</a> before ordering.</p>
         </div>
       </section>
 
@@ -86,8 +97,8 @@
           <label for="paket">Commission Type</label>
           <select id="paket" name="paket" required aria-describedby="paket-error">
             <option value="">Select commission type</option>
-            <option value="Normal full render character">Normal full render character</option>
-            <option value="Chibi full render character">Chibi full render character</option>
+            <option value="Normal Full Render">Normal Full Render</option>
+            <option value="Chibi Full Render">Chibi Full Render</option>
             <option value="Simple Chibi">Simple Chibi</option>
           </select>
           <p id="paket-error" class="field-error" aria-live="polite"></p>
@@ -109,8 +120,8 @@
               Collaboration
             </label>
           </div>
+          <p id="topik-error" class="field-error" aria-live="polite"></p>
         </fieldset>
-        <p id="topik-error" class="field-error" aria-live="polite"></p>
 
         <div class="field field-full">
           <label for="pesan">Message</label>
@@ -160,7 +171,7 @@
       <section class="newsletter-section" aria-labelledby="newsletter-title">
         <h2 id="newsletter-title">Subscribe for Info &amp; Updates</h2>
         <p>Get commission slot updates and news from nesztyopage.</p>
-        <form id="form-newsletter" action="#" method="post" novalidate>
+        <form id="form-newsletter" class="form-newsletter" action="#" method="post" novalidate>
           <div class="field">
             <label for="newsletter-email">Email Address</label>
             <input
@@ -174,7 +185,9 @@
             />
             <p id="newsletter-error" class="field-error" aria-live="polite"></p>
           </div>
-          <button type="submit" class="btn-submit">Subscribe</button>
+          <div class="newsletter-actions">
+            <button type="submit" class="btn-submit">Subscribe</button>
+          </div>
           <p id="newsletter-feedback" class="form-feedback" role="status" aria-live="polite"></p>
         </form>
       </section>

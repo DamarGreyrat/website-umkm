@@ -2,7 +2,7 @@
   {
     "id": "normal-headshot",
     "name": "Headshot",
-    "category": "Normal full render character",
+    "category": "Normal Full Render",
     "price": 60000,
     "stock": 5,
     "featured": false,
@@ -10,8 +10,8 @@
   },
   {
     "id": "normal-bust-up",
-    "name": "Bust up",
-    "category": "Normal full render character",
+    "name": "Bust Up",
+    "category": "Normal Full Render",
     "price": 70000,
     "stock": 4,
     "featured": true,
@@ -19,8 +19,8 @@
   },
   {
     "id": "normal-half-body",
-    "name": "Half body",
-    "category": "Normal full render character",
+    "name": "Half Body",
+    "category": "Normal Full Render",
     "price": 80000,
     "stock": 3,
     "featured": false,
@@ -28,17 +28,17 @@
   },
   {
     "id": "normal-knee-up",
-    "name": "Knee up",
-    "category": "Normal full render character",
+    "name": "Knee Up",
+    "category": "Normal Full Render",
     "price": 100000,
     "stock": 2,
     "featured": false,
     "description": "Three-quarter full-render character illustration down to the knees."
   },
   {
-    "id": "normal-fullbody",
-    "name": "Fullbody",
-    "category": "Normal full render character",
+    "id": "normal-full-body",
+    "name": "Full Body",
+    "category": "Normal Full Render",
     "price": 150000,
     "stock": 2,
     "featured": true,
@@ -47,25 +47,25 @@
   {
     "id": "chibi-headshot",
     "name": "Headshot",
-    "category": "Chibi full render character",
+    "category": "Chibi Full Render",
     "price": 40000,
     "stock": 6,
     "featured": false,
     "description": "Cute full-render chibi portrait from head to shoulders."
   },
   {
-    "id": "chibi-halfbody",
-    "name": "Halfbody",
-    "category": "Chibi full render character",
+    "id": "chibi-half-body",
+    "name": "Half Body",
+    "category": "Chibi Full Render",
     "price": 60000,
     "stock": 4,
     "featured": false,
     "description": "Half-body chibi character with soft shading and vibrant highlights."
   },
   {
-    "id": "chibi-fullbody",
-    "name": "Fullbody",
-    "category": "Chibi full render character",
+    "id": "chibi-full-body",
+    "name": "Full Body",
+    "category": "Chibi Full Render",
     "price": 80000,
     "stock": 3,
     "featured": true,
@@ -81,8 +81,8 @@
     "description": "Quick clean-line simple chibi headshot with flat colors and soft blush."
   },
   {
-    "id": "simple-chibi-halfbody",
-    "name": "Halfbody",
+    "id": "simple-chibi-half-body",
+    "name": "Half Body",
     "category": "Simple Chibi",
     "price": 20000,
     "stock": 6,
@@ -90,8 +90,8 @@
     "description": "Half-body simple chibi illustration great for icons and stickers."
   },
   {
-    "id": "simple-chibi-fullbody",
-    "name": "Fullbody",
+    "id": "simple-chibi-full-body",
+    "name": "Full Body",
     "category": "Simple Chibi",
     "price": 30000,
     "stock": 5,

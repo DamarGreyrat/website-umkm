@@ -1,10 +1,24 @@
 const form = document.querySelector("#form-kontak");
 const preview = document.querySelector("#preview-form");
 const formFeedback = document.querySelector("#form-feedback");
-const fields = ["nama", "email", "telepon", "paket", "pesan", "setuju"].map((id) => document.querySelector(`#${id}`));
-const topikInputs = document.querySelectorAll('input[name="topik"]');
+const fields = ["nama", "email", "telepon", "paket", "pesan", "setuju"].map((id) =>
+  document.querySelector(`#${id}`)
+);
+const topikInputs = Array.from(document.querySelectorAll('input[name="topik"]'));
 
 const STORAGE_KEY = "nesztyopage-contact-preferences";
+
+function getValidPaketOptions() {
+  const paketSelect = document.querySelector("#paket");
+  if (!paketSelect) return [];
+  return Array.from(paketSelect.options)
+    .map((option) => option.value)
+    .filter((value) => value !== "");
+}
+
+function getValidTopikOptions() {
+  return topikInputs.map((input) => input.value);
+}
 
 function getFieldError(field) {
   const validity = field.validity;
@@ -38,7 +52,7 @@ function validasiField(field) {
 
 function validasiTopik() {
   const topikError = document.querySelector("#topik-error");
-  const topikValid = Array.from(topikInputs).some((input) => input.checked);
+  const topikValid = topikInputs.some((input) => input.checked);
   const pesan = topikValid ? "" : "This field is required.";
 
   topikInputs.forEach((input) => {
@@ -87,8 +101,12 @@ function simpanPreferensi() {
     updatedAt: new Date().toISOString(),
   };
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(preferensi));
-  updatePreferensiUI(preferensi);
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(preferensi));
+    updatePreferensiUI(preferensi);
+  } catch (error) {
+    console.warn("Unable to save preferences to localStorage.", error);
+  }
 }
 
 function muatPreferensi() {
@@ -100,25 +118,64 @@ function muatPreferensi() {
     }
 
     const preferensi = JSON.parse(tersimpan);
-    const paketSelect = document.querySelector("#paket");
-    if (paketSelect && preferensi.paket) {
-      paketSelect.value = preferensi.paket;
-    }
-    const topik = document.querySelector(`input[name="topik"][value="${preferensi.topik}"]`);
-    if (topik) {
-      topik.checked = true;
+    if (!preferensi || typeof preferensi !== "object" || Array.isArray(preferensi)) {
+      throw new Error("Stored preferences must be a JSON object.");
     }
 
-    updatePreferensiUI(preferensi);
+    const validPaket = getValidPaketOptions();
+    const validTopik = getValidTopikOptions();
+
+    const paketVal = typeof preferensi.paket === "string" && validPaket.includes(preferensi.paket)
+      ? preferensi.paket
+      : "";
+    const topikVal = typeof preferensi.topik === "string" && validTopik.includes(preferensi.topik)
+      ? preferensi.topik
+      : "";
+
+    if (!paketVal && !topikVal) {
+      throw new Error("Stored preferences contain no valid option values.");
+    }
+
+    const paketSelect = document.querySelector("#paket");
+    if (paketSelect && paketVal) {
+      paketSelect.value = paketVal;
+    }
+
+    const matchedTopik = topikInputs.find((input) => input.value === topikVal);
+    if (matchedTopik) {
+      matchedTopik.checked = true;
+    }
+
+    updatePreferensiUI({ paket: paketVal, topik: topikVal });
   } catch (error) {
-    console.warn("Invalid preferences.", error);
-    localStorage.removeItem(STORAGE_KEY);
+    console.warn("Invalid preferences data cleared.", error);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage access errors
+    }
     updatePreferensiUI(null);
   }
 }
 
+function terapkanPaketDariURL() {
+  const params = new URLSearchParams(window.location.search);
+  const paketParam = params.get("paket");
+  if (!paketParam) return;
+
+  const validPaket = getValidPaketOptions();
+  const paketSelect = document.querySelector("#paket");
+  if (paketSelect && validPaket.includes(paketParam)) {
+    paketSelect.value = paketParam;
+  }
+}
+
 function hapusPreferensi() {
-  localStorage.removeItem(STORAGE_KEY);
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Ignore storage access errors
+  }
   updatePreferensiUI(null);
 }
 
@@ -126,11 +183,9 @@ if (form) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    fields.forEach((field) => {
-      if (field) validasiField(field);
-    });
+    const fieldResults = fields.map((field) => (field ? validasiField(field) : true));
+    const semuaValid = fieldResults.every(Boolean);
     const topikValid = validasiTopik();
-    const semuaValid = fields.every((field) => validasiField(field));
 
     if (!semuaValid || !topikValid || !form.checkValidity()) {
       formFeedback.textContent = "Please review the highlighted fields.";
@@ -138,7 +193,6 @@ if (form) {
       if (preview) {
         preview.textContent = "";
       }
-      form.reportValidity();
       form.querySelector(":invalid")?.focus();
       return;
     }
@@ -185,3 +239,4 @@ if (btnHapusPreferensi) {
 }
 
 muatPreferensi();
+terapkanPaketDariURL();

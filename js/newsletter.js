@@ -5,7 +5,8 @@
   const emailInput = formNewsletter.querySelector("#newsletter-email");
   const errorEl = formNewsletter.querySelector("#newsletter-error");
   const feedbackEl = formNewsletter.querySelector("#newsletter-feedback");
-  const STORAGE_KEY_NEWSLETTER = "nesztyopage-newsletter-email";
+  const STORAGE_KEY_NEWSLETTER = "nesztyopage-newsletter-preference";
+  const LEGACY_KEY_NEWSLETTER = "nesztyopage-newsletter-email";
 
   function getNewsletterError(input) {
     const validity = input.validity;
@@ -27,30 +28,40 @@
     return pesan === "";
   }
 
-  function simpanPreferensiNewsletter(email) {
+  function simpanPreferensiNewsletter() {
     const data = {
-      email: email,
-      subscribedAt: new Date().toISOString(),
+      subscribed: true,
+      updatedAt: new Date().toISOString(),
     };
     localStorage.setItem(STORAGE_KEY_NEWSLETTER, JSON.stringify(data));
   }
 
   function muatPreferensiNewsletter() {
     try {
+      // Clean up legacy key if present so no raw email PII remains in localStorage
+      if (localStorage.getItem(LEGACY_KEY_NEWSLETTER)) {
+        localStorage.removeItem(LEGACY_KEY_NEWSLETTER);
+      }
+
       const tersimpan = localStorage.getItem(STORAGE_KEY_NEWSLETTER);
       if (!tersimpan) return;
 
       const data = JSON.parse(tersimpan);
-      if (data && data.email && emailInput) {
-        emailInput.value = data.email;
-        if (feedbackEl) {
-          feedbackEl.textContent = `Email (${data.email}) is saved for commission updates.`;
-          feedbackEl.classList.add("success");
-        }
+      if (!data || typeof data !== "object" || data.subscribed !== true) {
+        throw new Error("Invalid newsletter preference format.");
+      }
+
+      if (feedbackEl) {
+        feedbackEl.textContent = "Subscribed to commission slot updates on this device.";
+        feedbackEl.classList.add("success");
       }
     } catch (error) {
-      console.warn("Invalid newsletter data.", error);
-      localStorage.removeItem(STORAGE_KEY_NEWSLETTER);
+      console.warn("Invalid newsletter preference cleared.", error);
+      try {
+        localStorage.removeItem(STORAGE_KEY_NEWSLETTER);
+      } catch {
+        // Ignore storage access errors
+      }
     }
   }
 
@@ -75,15 +86,14 @@
         feedbackEl.textContent = "Invalid email format. Please check again.";
         feedbackEl.classList.remove("success");
       }
-      formNewsletter.reportValidity();
       emailInput?.focus();
       return;
     }
 
     try {
-      simpanPreferensiNewsletter(emailInput.value);
+      simpanPreferensiNewsletter();
     } catch (error) {
-      console.warn("Failed to save newsletter data.", error);
+      console.warn("Failed to save newsletter preference.", error);
     }
 
     if (feedbackEl) {
@@ -92,6 +102,7 @@
     }
 
     formNewsletter.reset();
+    emailInput?.setAttribute("aria-invalid", "false");
   });
 
   muatPreferensiNewsletter();

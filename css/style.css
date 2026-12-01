@@ -1,14 +1,14 @@
 /* ==========================================================================
-   1. DESIGN TOKENS (TEMA: NESZTYOPAGE - #D7625B, #F4E3AC, #93AF3E, #10644C)
+   1. DESIGN TOKENS (TEMA: NESZTYOPAGE - #B23B35, #F4E3AC, #93AF3E, #10644C)
    ========================================================================== */
 :root {
-  /* Warna Berbasis Fungsi - Palet Dino (#10644C, #93AF3E, #F4E3AC, #D7625B) */
+  /* Warna Berbasis Fungsi - Palet Dino (#10644C, #93AF3E, #F4E3AC, #B23B35 WCAG AA) */
   --color-primary: #10644C;        /* Brand/Header/Hero Utama (Deep Forest Green) */
   --color-primary-strong: #0a4635; /* Brand Hover & Kontras Gelap */
   --color-primary-soft: #F4E3AC;   /* Highlight Brand & Active Badge (Warm Cream) */
 
-  --color-accent: #D7625B;         /* Aksi Interaktif Utama / CTA (Terracotta Coral) */
-  --color-accent-strong: #b94b44;  /* Aksi Hover CTA */
+  --color-accent: #b23b35;         /* Aksi Interaktif Utama / CTA (Terracotta Coral WCAG AA) */
+  --color-accent-strong: #8f2c27;  /* Aksi Hover CTA */
   --color-accent-soft: #F4E3AC;    /* Latar Fieldset, Table Header & Hover Halus */
   --color-brand-glow: #93AF3E;     /* Aksen Olive Moss Green */
 
@@ -65,9 +65,18 @@ body {
 }
 
 .page:not(.container) {
-  width: min(100% - 2rem, 60rem);
+  width: min(100% - 2rem, 66rem);
   margin-inline: auto;
   padding-block: var(--space-5);
+}
+
+.page.container {
+  max-width: 68rem;
+}
+
+#tos,
+#harga-title {
+  scroll-margin-top: var(--space-4);
 }
 
 .skip-link {
@@ -331,8 +340,19 @@ nav a[aria-current="page"],
 
 .hero button:hover,
 .hero .button:hover {
-  color: var(--color-surface);
+  color: var(--color-text);
   background: var(--color-brand-glow);
+}
+
+.hero-inline-link {
+  color: var(--color-primary-soft);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hero-inline-link:hover {
+  color: var(--color-surface);
 }
 
 .hero-callout {
@@ -384,10 +404,10 @@ nav a[aria-current="page"],
   --bs-btn-color: var(--color-primary-strong);
   --bs-btn-bg: var(--color-primary-soft);
   --bs-btn-border-color: var(--color-primary-soft);
-  --bs-btn-hover-color: var(--color-surface);
+  --bs-btn-hover-color: var(--color-text);
   --bs-btn-hover-bg: var(--color-brand-glow);
   --bs-btn-hover-border-color: var(--color-brand-glow);
-  --bs-btn-active-color: var(--color-surface);
+  --bs-btn-active-color: var(--color-text);
   --bs-btn-active-bg: var(--color-brand-glow);
   --bs-btn-active-border-color: var(--color-brand-glow);
   font-weight: 800;
@@ -598,12 +618,17 @@ button:not(.btn):not(.accordion-button):not(.filter-button):not(.nav-toggle):not
 
 .card.product-card,
 .card.js-product-card,
-.card.dodont-card {
+.card.dodont-card,
+.card.tos-card {
   padding: 0;
   border-color: var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
+}
+
+.card.tos-card .card-body {
+  padding: var(--space-4);
 }
 
 .deliverable-icon {
@@ -773,7 +798,7 @@ button:not(.btn):not(.accordion-button):not(.filter-button):not(.nav-toggle):not
   border-radius: 1rem;
   padding: 1.5rem;
   background: #ffffff;
-  color: #64748b;
+  color: #475569;
   text-align: center;
   font-weight: 500;
 }
@@ -878,14 +903,6 @@ img {
   margin-bottom: var(--space-2);
 }
 
-audio {
-  display: block;
-  width: 100%;
-  max-width: 32rem;
-  margin-top: var(--space-2);
-  border-radius: var(--radius-sm);
-}
-
 /* ==========================================================================
    9. KOMPONEN: TABEL
    ========================================================================== */
@@ -966,7 +983,6 @@ tbody tr:last-child td {
 /* ==========================================================================
    10. KOMPONEN: FORM (GRID 2 KOLOM & FLEXBOX)
    ========================================================================== */
-form,
 #form-kontak {
   position: relative; /* Containing block untuk elemen positioning lokal (.form-badge) */
   display: grid;
@@ -974,18 +990,18 @@ form,
   gap: var(--space-4);
   align-items: start;
   margin-block: var(--space-4);
-  padding: clamp(1.5rem, 4vw, 2rem) clamp(1rem, 3vw, 1.5rem) clamp(1rem, 3vw, 1.5rem);
+  padding: clamp(1.25rem, 3.5vw, 2rem) clamp(1rem, 3vw, 1.5rem) clamp(1rem, 3vw, 1.5rem);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
 }
 
-/* Positioning Lokal: Menempel pada sudut kanan atas containing block (#form-kontak) */
+/* Mobile-first: tampil dalam alur normal agar tidak menumpuk label di layar 320px */
 .form-badge {
-  position: absolute;
-  top: var(--space-3);
-  right: var(--space-4);
+  display: inline-block;
+  grid-column: 1 / -1;
+  justify-self: start;
   padding: var(--space-xs) var(--space-2);
   font-size: 0.75rem;
   font-weight: 800;
@@ -1156,9 +1172,12 @@ input[type="checkbox"] {
   font-size: 0.95rem;
 }
 
-.form-fieldset,
-#topik-error {
+.form-fieldset {
   grid-column: 1 / -1;
+}
+
+.form-fieldset .field-error {
+  margin-top: var(--space-1);
 }
 
 .checkbox-field {
@@ -1238,6 +1257,12 @@ input[type="checkbox"] {
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
+}
+
+.newsletter-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 /* ==========================================================================
@@ -1403,9 +1428,19 @@ input[type="checkbox"] {
   /* Product: 2 kolom */
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-  /* Form: 2 kolom */
-  form,
-  #form-kontak { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Form Kontak: 2 kolom dan badge di sudut kanan atas dengan ruang aman */
+  #form-kontak {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 3.25rem;
+  }
+
+  .form-badge {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-4);
+    grid-column: auto;
+    justify-self: auto;
+  }
 }
 
 @media (min-width: 60rem) {

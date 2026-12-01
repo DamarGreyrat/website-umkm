@@ -112,7 +112,7 @@ function createProductCard(product) {
 
   const orderLink = document.createElement("a");
   orderLink.className = "btn btn-primary btn-sm";
-  orderLink.href = "kontak.html";
+  orderLink.href = `kontak.html?paket=${encodeURIComponent(product.category)}`;
 
   const orderIcon = document.createElement("i");
   orderIcon.className = "bi bi-send me-1";
@@ -174,7 +174,7 @@ function renderProducts(items) {
  */
 function applyFilter(category) {
   activeCategory = category;
-  const isAll = category === "All" || category === "Semua";
+  const isAll = category === "All";
   const filtered = isAll
     ? products
     : products.filter((product) => product.category === category);
@@ -232,9 +232,13 @@ async function loadProducts() {
 
 tombolFilter.forEach((button) => {
   button.addEventListener("click", (event) => {
-    tombolFilter.forEach((item) => item.classList.remove("is-active"));
-    event.currentTarget.classList.add("is-active");
-    applyFilter(event.currentTarget.dataset.filter ?? "All");
+    const activeButton = event.currentTarget;
+    tombolFilter.forEach((item) => {
+      const isSelected = item === activeButton;
+      item.classList.toggle("is-active", isSelected);
+      item.setAttribute("aria-pressed", String(isSelected));
+    });
+    applyFilter(activeButton.dataset.filter ?? "All");
   });
 });
 
