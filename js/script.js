@@ -1,14 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Tombol promo hari ini (halaman beranda)
-  const promoButton = document.querySelector("#promoButton");
-  if (promoButton) {
-    promoButton.addEventListener("click", () => {
-      promoButton.textContent = "Promo: Beli 2 gratis es teh!";
-      console.log("Promo Ayam Bakar Madu Damar berhasil ditampilkan.");
-    });
-  }
-
-  // Hamburger menu navigasi mobile
+  // Mobile hamburger navigation menu
   const navToggle = document.querySelector(".nav-toggle");
   const navMenu = document.querySelector("#primary-nav");
 
@@ -16,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const toggleMenu = (open) => {
       const willOpen = typeof open === "boolean" ? open : !navMenu.classList.contains("is-open");
       navToggle.setAttribute("aria-expanded", String(willOpen));
-      navToggle.setAttribute("aria-label", willOpen ? "Tutup menu navigasi" : "Buka menu navigasi");
+      navToggle.setAttribute("aria-label", willOpen ? "Close navigation menu" : "Open navigation menu");
       navMenu.classList.toggle("is-open", willOpen);
     };
 
@@ -25,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
       toggleMenu();
     });
 
-    // Menutup menu saat klik di luar area navigasi
+    // Close menu when clicking outside navigation
     document.addEventListener("click", (e) => {
       if (
         navMenu.classList.contains("is-open") &&
@@ -36,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Menutup menu dengan tombol Escape
+    // Close menu with Escape key and return focus to toggle
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && navMenu.classList.contains("is-open")) {
         toggleMenu(false);
@@ -44,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Menutup menu setelah link navigasi diklik pada mobile
+    // Close menu after clicking a navigation link on mobile
     navMenu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         if (window.innerWidth < 672) {
@@ -53,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    // Menutup menu jika jendela diperbesar melebihi batas mobile breakpoint
+    // Close menu if viewport grows past mobile breakpoint
     const mediaQuery = window.matchMedia("(min-width: 42rem)");
     mediaQuery.addEventListener("change", (e) => {
       if (e.matches) {
