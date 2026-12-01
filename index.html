@@ -4,11 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>nesztyopage - Digital Art Commission</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/script.js" defer></script>
-    <script src="js/app.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#konten">Skip to main content</a>
     <header class="site-header">
       <a class="brand" href="index.html">nesztyopage</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
@@ -24,56 +31,198 @@
         <a href="kontak.html">Contact</a>
       </nav>
     </header>
-    <main id="konten" class="page">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-content">
-          <p class="eyebrow">Open Commission</p>
-          <h1 id="hero-title">nesztyo page</h1>
-          <p>I am a Dinosaur digital artist, this is my commision page</p>
-          <a class="button" href="tentang.html">Read Terms of Service</a>
+    <main id="konten" class="page container py-5">
+      <section class="hero mb-5" aria-labelledby="hero-title">
+        <div class="row align-items-center g-4">
+          <div class="col-md-7">
+            <p class="eyebrow">Open Commission</p>
+            <h1 id="hero-title">nesztyo page</h1>
+            <p class="mb-4">I am a Dinosaur digital artist, this is my commission page.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a class="btn btn-hero-primary" href="produk.html">
+                <i class="bi bi-palette2 me-1" aria-hidden="true"></i>View Pricelist
+              </a>
+              <a class="btn btn-hero-outline" href="tentang.html">
+                <i class="bi bi-file-earmark-text me-1" aria-hidden="true"></i>Read Terms of Service
+              </a>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <figure class="hero-artwork-card p-3 rounded-4 border mb-0">
+              <img
+                src="assets/images/normal%20render4.png"
+                width="2048"
+                height="2048"
+                class="hero-image mb-2"
+                alt="Featured normal full render character artwork by nesztyopage"
+              />
+              <figcaption class="d-flex align-items-center justify-content-between gap-2 mb-0">
+                <span>Featured Commission Sample</span>
+                <a href="galeri.html" class="fw-bold text-decoration-none text-nowrap">
+                  Gallery <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
-      <section aria-labelledby="dodont-title">
+      <section class="mb-5" aria-labelledby="dodont-title">
+        <p class="eyebrow">Guidelines</p>
         <h2 id="dodont-title">I can and can&rsquo;t do</h2>
-        <div class="dodont-grid">
-          <article class="dodont-card">
-            <span class="dodont-badge is-do">Do</span>
-            <h3>Do:</h3>
-            <ul>
-              <li>Girl/Boy</li>
-              <li>Kemonomimi</li>
-              <li>Character Design</li>
-              <li>Original Characters (OCs)</li>
-              <li>Fanart (Anime, Games, etc.)</li>
-              <li>Yumeship</li>
-              <li>Gore</li>
-            </ul>
+        <div class="row g-4">
+          <article class="col-md-6">
+            <div class="card dodont-card h-100 shadow-sm">
+              <div class="card-body d-flex flex-column gap-2">
+                <span class="dodont-badge is-do align-self-start">
+                  <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>Do
+                </span>
+                <h3 class="h5 card-title mb-1">Do:</h3>
+                <ul class="mb-0">
+                  <li>Girl/Boy</li>
+                  <li>Kemonomimi</li>
+                  <li>Character Design</li>
+                  <li>Original Characters (OCs)</li>
+                  <li>Fanart (Anime, Games, etc.)</li>
+                  <li>Yumeship</li>
+                  <li>Gore</li>
+                </ul>
+              </div>
+            </div>
           </article>
-          <article class="dodont-card">
-            <span class="dodont-badge is-dont">Don't</span>
-            <h3>Don't:</h3>
-            <ul>
-              <li>Heavy NSFW/18+Full</li>
-              <li>Hard Mecha/Armor</li>
-            </ul>
+          <article class="col-md-6">
+            <div class="card dodont-card h-100 shadow-sm">
+              <div class="card-body d-flex flex-column gap-2">
+                <span class="dodont-badge is-dont align-self-start">
+                  <i class="bi bi-slash-circle-fill me-1" aria-hidden="true"></i>Don't
+                </span>
+                <h3 class="h5 card-title mb-1">Don't:</h3>
+                <ul class="mb-0">
+                  <li>Heavy NSFW/18+Full</li>
+                  <li>Hard Mecha/Armor</li>
+                </ul>
+              </div>
+            </div>
           </article>
         </div>
       </section>
 
-      <section aria-labelledby="whatyouget-title">
-        <h2 id="whatyouget-title">What you get:</h2>
-        <div class="info-card">
-          <ul>
-            <li>Your order</li>
-            <li>Png File format with/without background</li>
-            <li>2k resolution</li>
-          </ul>
+      <section class="mb-5" aria-labelledby="whatyouget-title">
+        <p class="eyebrow">Deliverables</p>
+        <h2 id="whatyouget-title">What you get</h2>
+        <div class="row g-4">
+          <article class="col-md-4">
+            <div class="card product-card deliverable-card h-100 shadow-sm">
+              <div class="card-body d-flex flex-column gap-2">
+                <span class="deliverable-icon align-self-start" aria-hidden="true">
+                  <i class="bi bi-brush"></i>
+                </span>
+                <h3 class="h5 card-title mb-0">Your Custom Order</h3>
+                <p class="card-text mb-0">Hand-drawn digital illustration tailored to your character references, pose, and chosen render style.</p>
+              </div>
+            </div>
+          </article>
+          <article class="col-md-4">
+            <div class="card product-card deliverable-card h-100 shadow-sm">
+              <div class="card-body d-flex flex-column gap-2">
+                <span class="deliverable-icon align-self-start" aria-hidden="true">
+                  <i class="bi bi-layers"></i>
+                </span>
+                <h3 class="h5 card-title mb-0">Flexible PNG Format</h3>
+                <p class="card-text mb-0">Delivered as PNG files both with a background and as a clean transparent-background version.</p>
+              </div>
+            </div>
+          </article>
+          <article class="col-md-4">
+            <div class="card product-card deliverable-card h-100 shadow-sm">
+              <div class="card-body d-flex flex-column gap-2">
+                <span class="deliverable-icon align-self-start" aria-hidden="true">
+                  <i class="bi bi-badge-hd"></i>
+                </span>
+                <h3 class="h5 card-title mb-0">2K Resolution</h3>
+                <p class="card-text mb-0">Crisp 2K resolution output ready for avatars, personal display, and social sharing with proper credit.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="my-5" aria-labelledby="workflow-title">
+        <p class="eyebrow">Quick Guide</p>
+        <h2 id="workflow-title">How Commissioning Works</h2>
+        <div class="accordion" id="homeWorkflowAccordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#step-inquiry"
+                aria-expanded="true"
+                aria-controls="step-inquiry"
+              >
+                <i class="bi bi-1-circle me-2" aria-hidden="true"></i>
+                Choose a style and send your character references
+              </button>
+            </h3>
+            <div id="step-inquiry" class="accordion-collapse collapse show" data-bs-parent="#homeWorkflowAccordion">
+              <div class="accordion-body">
+                Browse the <a href="produk.html">Pricelist</a> and <a href="galeri.html">Gallery</a>, then send clear character references via the <a href="kontak.html">Contact form</a> so every design detail is accurate.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#step-sketch"
+                aria-expanded="false"
+                aria-controls="step-sketch"
+              >
+                <i class="bi bi-2-circle me-2" aria-hidden="true"></i>
+                Approve the sketch and complete payment
+              </button>
+            </h3>
+            <div id="step-sketch" class="accordion-collapse collapse" data-bs-parent="#homeWorkflowAccordion">
+              <div class="accordion-body">
+                After the initial sketch is approved, 100% payment is required to continue into lineart and coloring. Please review the <a href="tentang.html">Terms of Service</a> before confirming.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#step-delivery"
+                aria-expanded="false"
+                aria-controls="step-delivery"
+              >
+                <i class="bi bi-3-circle me-2" aria-hidden="true"></i>
+                Revisions up to base color and 2K PNG delivery
+              </button>
+            </h3>
+            <div id="step-delivery" class="accordion-collapse collapse" data-bs-parent="#homeWorkflowAccordion">
+              <div class="accordion-body">
+                Revisions are open until the base color stage. Once finished (1&ndash;2 months depending on waitlist), you receive 2K resolution PNG files with and without background.
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </main>
     <footer id="kontak" class="site-footer">
       <p>Contact nesztyopage via WhatsApp: 0812-0000-0000 | Instagram: @nesztyopage</p>
     </footer>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      defer
+    ></script>
+    <script src="js/script.js" defer></script>
   </body>
 </html>
