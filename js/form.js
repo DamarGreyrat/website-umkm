@@ -1,12 +1,50 @@
 const form = document.querySelector("#form-kontak");
 const preview = document.querySelector("#preview-form");
 const formFeedback = document.querySelector("#form-feedback");
+const paketHint = document.querySelector("#paket-hint");
+const pesanCounter = document.querySelector("#pesan-counter");
+const btnCopyPreview = document.querySelector("#btn-copy-preview");
 const fields = ["nama", "email", "telepon", "paket", "pesan", "setuju"].map((id) =>
   document.querySelector(`#${id}`)
 );
-const topikInputs = Array.from(document.querySelectorAll('input[name="topik"]'));
+const paymentInputs = Array.from(document.querySelectorAll('input[name="payment"]'));
 
 const STORAGE_KEY = "nesztyopage-contact-preferences";
+const PAKET_HINTS = {
+  "Normal Full Render": "Starting from Rp60.000 (Headshot to Full Body).",
+  "Chibi Full Render": "Starting from Rp40.000 (Headshot to Full Body).",
+  "Simple Chibi": "Starting from Rp15.000 (Headshot to Full Body).",
+};
+
+function updatePaketHint() {
+  const paketSelect = document.querySelector("#paket");
+  if (!paketSelect || !paketHint) return;
+  const selected = paketSelect.value;
+  paketHint.textContent = PAKET_HINTS[selected] || "Choose a style to see its starting rate.";
+}
+
+function updatePesanCounter() {
+  const pesanField = document.querySelector("#pesan");
+  if (!pesanField || !pesanCounter) return;
+  const len = pesanField.value.length;
+  const min = pesanField.minLength > 0 ? pesanField.minLength : 20;
+  if (len >= min) {
+    pesanCounter.textContent = `${len} characters`;
+    pesanCounter.classList.add("is-ready");
+  } else {
+    pesanCounter.textContent = `${len} / ${min} min`;
+    pesanCounter.classList.remove("is-ready");
+  }
+}
+
+function setCopyButtonState(enabled) {
+  if (!btnCopyPreview) return;
+  btnCopyPreview.disabled = !enabled;
+  const label = btnCopyPreview.querySelector("span");
+  if (label && !enabled) {
+    label.textContent = "Copy Summary";
+  }
+}
 
 function getValidPaketOptions() {
   const paketSelect = document.querySelector("#paket");
@@ -16,8 +54,8 @@ function getValidPaketOptions() {
     .filter((value) => value !== "");
 }
 
-function getValidTopikOptions() {
-  return topikInputs.map((input) => input.value);
+function getValidPaymentOptions() {
+  return paymentInputs.map((input) => input.value);
 }
 
 function getFieldError(field) {
@@ -50,21 +88,21 @@ function validasiField(field) {
   return pesan === "";
 }
 
-function validasiTopik() {
-  const topikError = document.querySelector("#topik-error");
-  const topikValid = topikInputs.some((input) => input.checked);
-  const pesan = topikValid ? "" : "This field is required.";
+function validasiPayment() {
+  const paymentError = document.querySelector("#payment-error");
+  const paymentValid = paymentInputs.some((input) => input.checked);
+  const pesan = paymentValid ? "" : "This field is required.";
 
-  topikInputs.forEach((input) => {
+  paymentInputs.forEach((input) => {
     input.setCustomValidity(pesan);
     input.setAttribute("aria-invalid", pesan ? "true" : "false");
   });
 
-  if (topikError) {
-    topikError.textContent = pesan;
+  if (paymentError) {
+    paymentError.textContent = pesan;
   }
 
-  return topikValid;
+  return paymentValid;
 }
 
 function tampilkanPreview() {
@@ -74,11 +112,12 @@ function tampilkanPreview() {
     `Email: ${data.get("email")}`,
     `Phone: ${data.get("telepon")}`,
     `Commission Type: ${data.get("paket")}`,
-    `Topic: ${data.get("topik")}`,
+    `Payment: ${data.get("payment")}`,
     `Message: ${data.get("pesan")}`,
   ].join("\n");
 
-  formFeedback.textContent = "Form is valid. Preview generated successfully.";
+  setCopyButtonState(true);
+  formFeedback.textContent = "Form is valid. Preview generated — you can copy it below.";
   formFeedback.classList.add("success");
 }
 
@@ -86,8 +125,8 @@ function updatePreferensiUI(preferensi) {
   const statusEl = document.querySelector("#preferensi-status");
   if (!statusEl) return;
 
-  if (preferensi && (preferensi.paket || preferensi.topik)) {
-    statusEl.textContent = `Saved: Commission Type "${preferensi.paket || "-"}", Topic "${preferensi.topik || "-"}".`;
+  if (preferensi && (preferensi.paket || preferensi.payment)) {
+    statusEl.textContent = `Saved: Commission Type "${preferensi.paket || "-"}", Payment "${preferensi.payment || "-"}".`;
   } else {
     statusEl.textContent = "No preferences saved on this device yet.";
   }
@@ -97,7 +136,7 @@ function simpanPreferensi() {
   const data = new FormData(form);
   const preferensi = {
     paket: data.get("paket"),
-    topik: data.get("topik"),
+    payment: data.get("payment"),
     updatedAt: new Date().toISOString(),
   };
 
@@ -123,16 +162,16 @@ function muatPreferensi() {
     }
 
     const validPaket = getValidPaketOptions();
-    const validTopik = getValidTopikOptions();
+    const validPayment = getValidPaymentOptions();
 
     const paketVal = typeof preferensi.paket === "string" && validPaket.includes(preferensi.paket)
       ? preferensi.paket
       : "";
-    const topikVal = typeof preferensi.topik === "string" && validTopik.includes(preferensi.topik)
-      ? preferensi.topik
+    const paymentVal = typeof preferensi.payment === "string" && validPayment.includes(preferensi.payment)
+      ? preferensi.payment
       : "";
 
-    if (!paketVal && !topikVal) {
+    if (!paketVal && !paymentVal) {
       throw new Error("Stored preferences contain no valid option values.");
     }
 
@@ -141,12 +180,12 @@ function muatPreferensi() {
       paketSelect.value = paketVal;
     }
 
-    const matchedTopik = topikInputs.find((input) => input.value === topikVal);
-    if (matchedTopik) {
-      matchedTopik.checked = true;
+    const matchedPayment = paymentInputs.find((input) => input.value === paymentVal);
+    if (matchedPayment) {
+      matchedPayment.checked = true;
     }
 
-    updatePreferensiUI({ paket: paketVal, topik: topikVal });
+    updatePreferensiUI({ paket: paketVal, payment: paymentVal });
   } catch (error) {
     console.warn("Invalid preferences data cleared.", error);
     try {
@@ -185,14 +224,15 @@ if (form) {
 
     const fieldResults = fields.map((field) => (field ? validasiField(field) : true));
     const semuaValid = fieldResults.every(Boolean);
-    const topikValid = validasiTopik();
+    const paymentValid = validasiPayment();
 
-    if (!semuaValid || !topikValid || !form.checkValidity()) {
+    if (!semuaValid || !paymentValid || !form.checkValidity()) {
       formFeedback.textContent = "Please review the highlighted fields.";
       formFeedback.classList.remove("success");
       if (preview) {
         preview.textContent = "";
       }
+      setCopyButtonState(false);
       form.querySelector(":invalid")?.focus();
       return;
     }
@@ -204,8 +244,16 @@ if (form) {
   fields.forEach((field) => {
     if (!field) return;
     field.addEventListener("input", () => {
+      if (field.id === "pesan") {
+        updatePesanCounter();
+      }
       if (field.getAttribute("aria-invalid") === "true") {
         validasiField(field);
+      }
+    });
+    field.addEventListener("change", () => {
+      if (field.id === "paket") {
+        updatePaketHint();
       }
     });
     field.addEventListener("blur", () => {
@@ -213,10 +261,46 @@ if (form) {
     });
   });
 
-  topikInputs.forEach((input) => {
+  paymentInputs.forEach((input) => {
     input.addEventListener("change", () => {
-      validasiTopik();
+      validasiPayment();
     });
+  });
+}
+
+if (btnCopyPreview && preview) {
+  btnCopyPreview.addEventListener("click", async () => {
+    const summaryText = preview.textContent.trim();
+    if (!summaryText) return;
+
+    const label = btnCopyPreview.querySelector("span");
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(summaryText);
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = summaryText;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "absolute";
+        temp.style.left = "-9999px";
+        document.body.append(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+      }
+      if (label) {
+        label.textContent = "Copied!";
+        setTimeout(() => {
+          if (!btnCopyPreview.disabled) {
+            label.textContent = "Copy Summary";
+          }
+        }, 2000);
+      }
+    } catch {
+      if (label) {
+        label.textContent = "Copy failed";
+      }
+    }
   });
 }
 
@@ -228,7 +312,8 @@ if (btnHapusPreferensi) {
     if (paketSelect) {
       paketSelect.value = "";
     }
-    topikInputs.forEach((input) => {
+    updatePaketHint();
+    paymentInputs.forEach((input) => {
       input.checked = false;
     });
     const statusEl = document.querySelector("#preferensi-status");
@@ -240,3 +325,6 @@ if (btnHapusPreferensi) {
 
 muatPreferensi();
 terapkanPaketDariURL();
+updatePaketHint();
+updatePesanCounter();
+setCopyButtonState(false);
