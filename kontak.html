@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Request a custom digital art commission from nesztyopage, preview validated order details, manage saved contact preferences, or subscribe for slot updates."
+      content="Request a custom digital art commission from nesztyopage, preview validated order details, manage saved order preferences, or subscribe for slot updates."
     />
-    <title>Contact - nesztyopage</title>
+    <title>Order - nesztyopage</title>
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
@@ -37,14 +37,14 @@
         <a href="index.html">Home</a>
         <a href="produk.html">Pricelist</a>
         <a href="galeri.html">Gallery</a>
-        <a aria-current="page" href="kontak.html">Contact</a>
+        <a aria-current="page" href="kontak.html">Order</a>
       </nav>
     </header>
     <main id="konten" class="page">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-content">
           <p class="eyebrow">Commission Order</p>
-          <h1 id="hero-title">Contact nesztyopage</h1>
+          <h1 id="hero-title">Order from nesztyopage</h1>
           <p>
             Fill out the form below to prepare your commission details or send an inquiry. Please review our
             <a class="hero-inline-link" href="index.html#tos">Terms of Service</a>
@@ -95,7 +95,7 @@
               <p id="email-error" class="field-error" aria-live="polite"></p>
             </div>
 
-            <div class="field">
+            <div class="field field-full">
               <label for="telepon">Phone / WhatsApp Number <span class="req-mark" aria-hidden="true">*</span></label>
               <input
                 id="telepon"
@@ -123,8 +123,34 @@
               <p id="paket-error" class="field-error" aria-live="polite"></p>
             </div>
 
-            <fieldset class="form-fieldset" aria-describedby="payment-error">
+            <div class="field">
+              <label for="framing">Framing <span class="req-mark" aria-hidden="true">*</span></label>
+              <select id="framing" name="framing" required aria-describedby="framing-hint framing-error">
+                <option value="">Select commission type first</option>
+              </select>
+              <small id="framing-hint" class="field-hint">Choose a commission type first to view available framing options.</small>
+              <p id="framing-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <fieldset class="form-fieldset" aria-describedby="usage-hint usage-error">
+              <legend>Usage Type <span class="req-mark" aria-hidden="true">*</span></legend>
+              <small id="usage-hint" class="payment-hint">Personal use is included in the base price; commercial use requires prior discussion and an additional fee.</small>
+              <div class="options-group">
+                <label for="usage-personal" class="option-label option-chip">
+                  <input type="radio" id="usage-personal" name="usage" value="Personal Use" required />
+                  <span>Personal Use</span>
+                </label>
+                <label for="usage-commercial" class="option-label option-chip">
+                  <input type="radio" id="usage-commercial" name="usage" value="Commercial Use" />
+                  <span>Commercial Use</span>
+                </label>
+              </div>
+              <p id="usage-error" class="field-error" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="form-fieldset" aria-describedby="payment-hint payment-error">
               <legend>Payment <span class="req-mark" aria-hidden="true">*</span></legend>
+              <small id="payment-hint" class="payment-hint">100% upfront payment is required before work begins.</small>
               <div class="options-group">
                 <label for="payment-ovo" class="option-label option-chip">
                   <input type="radio" id="payment-ovo" name="payment" value="OVO" required />
@@ -157,7 +183,7 @@
                 rows="5"
                 required
                 minlength="20"
-                placeholder="Include character reference link/description, framing (Headshot/Bust Up/Full Body), pose, and personal or commercial use..."
+                placeholder="Include character details, personality &amp; story, pose, expression, and background/props notes. Reference images can be sent directly via WhatsApp..."
                 aria-describedby="pesan-error"
               ></textarea>
               <p id="pesan-error" class="field-error" aria-live="polite"></p>
@@ -177,6 +203,9 @@
               <button type="submit" class="btn-submit">
                 <i class="bi bi-eye" aria-hidden="true"></i> Show Preview
               </button>
+              <button type="button" id="btn-reset-form" class="btn-secondary btn-reset-form">
+                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset Form
+              </button>
               <span class="form-note">Validated before generating a copy-ready summary.</span>
             </div>
 
@@ -184,11 +213,28 @@
 
             <section class="preview-section" aria-labelledby="preview-title">
               <div class="preview-header">
-                <h2 id="preview-title">Data Preview</h2>
-                <button type="button" id="btn-copy-preview" class="btn-secondary btn-copy-preview" disabled>
-                  <i class="bi bi-clipboard" aria-hidden="true"></i>
-                  <span>Copy Summary</span>
-                </button>
+                <div class="preview-title-group">
+                  <h2 id="preview-title">Data Preview</h2>
+                  <span id="preview-order-id" class="order-id-badge" hidden></span>
+                </div>
+                <div class="preview-actions">
+                  <button type="button" id="btn-copy-preview" class="btn-secondary btn-copy-preview" disabled>
+                    <i class="bi bi-clipboard" aria-hidden="true"></i>
+                    <span>Copy Summary</span>
+                  </button>
+                  <a
+                    id="btn-open-whatsapp"
+                    class="btn-whatsapp"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-disabled="true"
+                    tabindex="-1"
+                  >
+                    <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                    <span>Open WhatsApp</span>
+                  </a>
+                </div>
               </div>
               <pre id="preview-form" aria-live="polite"></pre>
             </section>
@@ -217,9 +263,10 @@
             <div class="contact-tips">
               <h3>Helpful details to include</h3>
               <ul>
-                <li>Clear character references or visual links</li>
-                <li>Framing (Headshot, Bust Up, Half Body, Full Body)</li>
-                <li>Pose, expression, and personal or commercial use</li>
+                <li>Clear character references (attach directly via WhatsApp or visual links)</li>
+                <li>Detailed character personality and story of the characters</li>
+                <li>Pose, expression, mood, and lighting preferences</li>
+                <li>Background notes, extra props, or commercial usage scope</li>
               </ul>
             </div>
             <div class="contact-quick-links">
@@ -260,6 +307,18 @@
               </div>
               <p id="newsletter-feedback" class="form-feedback" role="status" aria-live="polite"></p>
             </form>
+          </section>
+
+          <!-- Order Next-Step Reminder -->
+          <section class="order-reminder-card" aria-labelledby="order-reminder-title">
+            <h2 id="order-reminder-title">
+              <i class="bi bi-clipboard-check" aria-hidden="true"></i> Next Step
+            </h2>
+            <p class="order-reminder-text">
+              Copy the preview or click <strong>Open WhatsApp</strong> to reach out via
+              <a class="inline-text-link" href="#direct-contact-title">Direct Contact</a>
+              (WhatsApp or Instagram), and attach your reference images manually in chat.
+            </p>
           </section>
         </aside>
       </div>

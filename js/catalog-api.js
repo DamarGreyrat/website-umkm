@@ -112,7 +112,7 @@ function createProductCard(product) {
 
   const orderLink = document.createElement("a");
   orderLink.className = "btn btn-primary btn-sm";
-  orderLink.href = `kontak.html?paket=${encodeURIComponent(product.category)}`;
+  orderLink.href = `kontak.html?paket=${encodeURIComponent(product.category)}&framing=${encodeURIComponent(product.name)}`;
 
   const orderIcon = document.createElement("i");
   orderIcon.className = "bi bi-send me-1";
