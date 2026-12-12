@@ -134,7 +134,7 @@ function populateFramingOptions(preferredFraming = "") {
 function updatePesanCounter() {
   const pesanField = document.querySelector("#pesan");
   if (!pesanField || !pesanCounter) return;
-  const len = pesanField.value.length;
+  const len = pesanField.value.trim().length;
   const min = pesanField.minLength > 0 ? pesanField.minLength : 20;
   if (len >= min) {
     pesanCounter.textContent = `${len} characters`;
@@ -183,10 +183,16 @@ function setPreviewActionState(enabled, summaryText = "", orderId = "") {
         "I will attach my character reference images here as well.",
       ].join("\n");
       btnOpenWhatsApp.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
-      btnOpenWhatsApp.setAttribute("aria-disabled", "false");
+      btnOpenWhatsApp.setAttribute("target", "_blank");
+      btnOpenWhatsApp.setAttribute("rel", "noopener noreferrer");
+      btnOpenWhatsApp.removeAttribute("role");
+      btnOpenWhatsApp.removeAttribute("aria-disabled");
       btnOpenWhatsApp.removeAttribute("tabindex");
     } else {
-      btnOpenWhatsApp.href = "#";
+      btnOpenWhatsApp.removeAttribute("href");
+      btnOpenWhatsApp.removeAttribute("target");
+      btnOpenWhatsApp.removeAttribute("rel");
+      btnOpenWhatsApp.setAttribute("role", "link");
       btnOpenWhatsApp.setAttribute("aria-disabled", "true");
       btnOpenWhatsApp.setAttribute("tabindex", "-1");
     }
@@ -214,10 +220,14 @@ function getValidPaymentOptions() {
 
 function getFieldError(field) {
   const validity = field.validity;
+  const isTextLike = field.tagName === "TEXTAREA" || field.type === "text";
+  const trimmedLength = isTextLike ? field.value.trim().length : field.value.length;
 
-  if (validity.valueMissing) return "This field is required.";
+  if (validity.valueMissing || (isTextLike && field.required && trimmedLength === 0)) {
+    return "This field is required.";
+  }
   if (validity.typeMismatch) return "Invalid format.";
-  if (validity.tooShort || (field.minLength > 0 && field.value && field.value.length < field.minLength)) {
+  if (validity.tooShort || (field.minLength > 0 && trimmedLength > 0 && trimmedLength < field.minLength)) {
     return `Please enter at least ${field.minLength} characters.`;
   }
   if (validity.patternMismatch) return "Format does not match the requested example.";
